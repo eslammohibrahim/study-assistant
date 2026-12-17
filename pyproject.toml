@@ -4,8 +4,12 @@ version = "0.1.0"
 description = "Study assistant: answers from your own lectures, says which page, and makes a study plan."
 requires-python = ">=3.11"
 dependencies = [
+    "fastapi[standard]>=0.168.2",
     "openai>=3.72.0",
     "pydantic-settings>=2.16.4",
     "python-dotenv>=1.2.4",
     "structlog>=26.1.0",
 ]
+
+[tool.fastapi]
+entrypoint = "app.main:app"

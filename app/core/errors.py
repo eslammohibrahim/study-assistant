@@ -9,3 +9,15 @@ class AppError(Exception):
 
 class LLMError(AppError):
     code, status = "llm_error", 502
+
+
+class NotFoundError(AppError):
+    code, status = "not_found", 404
+
+
+class ConflictError(AppError):
+    code, status = "conflict", 409
+
+
+class RuleViolation(AppError):
+    code, status = "rule_violation", 422

@@ -22,3 +22,13 @@ General chatbots answer from the internet, not from our lectures, and say things
 
 ## 5. Layers (AD-1)
 `api → services → providers / repositories`, with `prompts` and `core` (settings, logs, errors) used by all.
+
+## 6. API contract
+All errors: `{"error": {"code", "message"}}`.
+
+| Endpoint | Method | Success | Errors |
+|----------|--------|---------|--------|
+| `/health` | GET | 200 | – |
+| `/chat` | POST | 200 | 422 · 502 llm_error |
+| `/study-plans` | POST | 201 | 409 plan exists for subject · 422 bad input or exam < 2 days away |
+| `/study-plans/{plan_id}` | GET | 200 | 404 · 422 bad id |

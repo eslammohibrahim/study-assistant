@@ -13,6 +13,10 @@ class Settings(BaseSettings):
     model: str = "gemini-3.5-flash-lite"
     llm_timeout_s: float = Field(30, gt=0)
     docs_dir: Path = Path("data/lectures")
+    uploads_dir: Path = Path("data/uploads")
+    max_upload_mb: int = 10
+    chunk_size: int = 800
+    chunk_overlap: int = 120
     log_level: str = "INFO"
 
 

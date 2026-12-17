@@ -21,3 +21,11 @@ class ConflictError(AppError):
 
 class RuleViolation(AppError):
     code, status = "rule_violation", 422
+
+
+class UploadRejected(AppError):
+    code = "upload_rejected"
+
+    def __init__(self, message: str, status: int = 422):
+        super().__init__(message)
+        self.status = status

@@ -7,8 +7,10 @@ from app.api.routes import router
 from app.core.config import get_settings
 from app.core.logging import setup_logging
 from app.providers.llm import LLMProvider
+from app.repositories.files import FileRepository
 from app.repositories.plans import PlanRepository
 from app.services.assistant import AssistantService
+from app.services.documents import DocumentService
 from app.services.plans import PlanService
 
 
@@ -18,6 +20,8 @@ async def lifespan(app: FastAPI):
     setup_logging(settings.log_level)
     app.state.assistant = AssistantService(LLMProvider(settings), settings.docs_dir)
     app.state.plans = PlanService(PlanRepository())
+    app.state.documents = DocumentService(FileRepository(settings.uploads_dir), settings.max_upload_mb * 2**20,
+                                          settings.chunk_size, settings.chunk_overlap)
     yield
 
 

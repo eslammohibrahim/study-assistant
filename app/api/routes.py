@@ -1,10 +1,11 @@
 from typing import Annotated
 from uuid import UUID
 
-from fastapi import APIRouter, Depends, Request
+from fastapi import APIRouter, Depends, Request, UploadFile
 
 from app.api.schemas import ChatIn, ChatOut, PlanIn, PlanOut
 from app.services.assistant import AssistantService
+from app.services.documents import DocumentService
 from app.services.plans import PlanService
 
 router = APIRouter()
@@ -36,3 +37,12 @@ def create_plan(body: PlanIn, plans: Annotated[PlanService, Depends(get_plans)])
 @router.get("/study-plans/{plan_id}", response_model=PlanOut)
 def get_plan(plan_id: UUID, plans: Annotated[PlanService, Depends(get_plans)]):
     return plans.get(str(plan_id))
+
+
+def get_documents(request: Request) -> DocumentService:
+    return request.app.state.documents
+
+
+@router.post("/documents", status_code=201)
+async def upload(file: UploadFile, docs: Annotated[DocumentService, Depends(get_documents)]):
+    return docs.ingest(file.filename, await file.read(docs.max_bytes + 1))

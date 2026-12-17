@@ -32,3 +32,10 @@ All errors: `{"error": {"code", "message"}}`.
 | `/chat` | POST | 200 | 422 · 502 llm_error |
 | `/study-plans` | POST | 201 | 409 plan exists for subject · 422 bad input or exam < 2 days away |
 | `/study-plans/{plan_id}` | GET | 200 | 404 · 422 bad id |
+| `/documents` | POST | 201 | 413 too large · 415 type · 422 bad content |
+
+## 7. Document ingestion
+- Allowlist `.pdf .md .txt`, max 10 MB (lecture PDFs are bigger), PDF must start with `%PDF-`, text must be UTF-8.
+- Saved under a random name in `data/uploads/`; the user's filename is never a path.
+- Each piece keeps its page (PDF) or section (Markdown) so answers can say where they came from.
+- Cleaned (NFKC, hidden chars) and cut into 800-char chunks with 120 overlap.

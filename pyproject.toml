@@ -1,0 +1,9 @@
+[project]
+name = "study-assistant"
+version = "0.1.0"
+description = "Study assistant: answers from your own lectures, says which page, and makes a study plan."
+requires-python = ">=3.11"
+dependencies = [
+    "openai>=3.72.0",
+    "python-dotenv>=1.2.4",
+]
